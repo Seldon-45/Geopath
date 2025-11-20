@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Geopath Travel - Discover Bhutan</title>
+    <!-- Updated to use combined CSS file -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Updated header with full navigation -->
+    <header class="header">
+        <div class="logo">
+            <img src="public/logo.jpg" alt="Geopath Travel Logo">
+            <span>GEOPATH TRAVEL</span>
+        </div>
+        <nav class="nav">
+            <a href="index.html" class="nav-link active">Home</a>
+            <a href="map.html" class="nav-link">Map</a>
+            <a href="booking.html" class="nav-link">Booking</a>
+            <a href="about_us.html" class="nav-link">About Us</a>
+        </nav>
+    </header>
+
+    <!-- Main Container -->
+    <div class="container">
+        <!-- Hero Section -->
+        <section class="hero">
+            <!-- Updated hero image path to use public folder with original filename -->
+            <img src="public/front cover page.jpg" alt="Bhutanese Dzong" class="hero-image">
+            
+            <div class="hero-content">
+                <h1>Discover the Land of<br>the Thunder Dragon</h1>
+                <p>Bhutan, mystical kingdom nestled in the Himalayas, offers a unique blend of ancient culture, stunning nature and the pursuit of Gross National Happiness.</p>
+            </div>
+        </section>
+
+        <!-- Updated login panel to support both registration and login forms with tab switching -->
+        <aside class="login-panel">
+            <div class="tabs">
+                <button class="tab" id="registerTab">REGISTER</button>
+                <button class="tab active" id="loginTab">LOGIN</button>
+            </div>
+            
+            <!-- Registration Form -->
+            <form class="register-form" id="registerForm" style="display: none;">
+                <input type="text" placeholder="Enter your name" class="input-field" required>
+                <input type="number" placeholder="Enter your age" class="input-field" required>
+                <select class="input-field" required>
+                    <option value="">--Select--</option>
+                    <option value="male">Male</option>
+                    <option value="female">Female</option>
+                    <option value="other">Other</option>
+                </select>
+                <input type="email" placeholder="Enter your email" class="input-field" required>
+                <input type="tel" placeholder="Enter your contact number" class="input-field" required>
+                <textarea placeholder="Enter your address" class="input-field textarea-field" rows="3" required></textarea>
+                
+                <button type="submit" class="btn-submit btn-register">Register</button>
+            </form>
+            
+            <!-- Login Form -->
+            <form class="login-form" id="loginForm">
+                <input type="email" placeholder="Email" class="input-field" required>
+                <input type="password" placeholder="Password" class="input-field" required>
+                
+                <div class="form-options">
+                    <label class="checkbox">
+                        <input type="checkbox">
+                        <span>Remember me</span>
+                    </label>
+                    <a href="forgot-password.html" class="forgot-link">Forgot password?</a>
+                </div>
+                
+                <button type="submit" class="btn-submit">Login</button>
+            </form>
+        </aside>
+    </div>
+
+    <!-- Added wrapper for featured destinations and weather widget to position them side by side -->
+    <div class="main-content-wrapper">
+        <!-- Left side: Featured Destinations -->
+        <section class="featured-section">
+            <div class="featured-header">
+                <h2>Featured Destinations</h2>
+                <p class="featured-description">Bhutan, mystical kingdom nestled in the Himalayas, offers a unique blend of ancient culture, stunning nature and the pursuit of Gross National Happiness.</p>
+            </div>
+            
+            <!-- Destinations grid now in 2x2 layout -->
+            <div class="destinations-grid">
+                <a href="punakha.html" class="destination-card">
+                    <!-- Updated all destination image paths to use public folder with original filenames -->
+                    <img src="public/punakha cover page.jpg" alt="Punakha Dzong">
+                    <span class="destination-label">Punakha Dzong</span>
+                </a>
+                
+                <a href="paro.html" class="destination-card">
+                    <img src="public/taktshang cover page.jpg" alt="Paro Taktsang">
+                    <span class="destination-label">Paro Taktsang</span>
+                </a>
+                
+                <a href="wangdue.html" class="destination-card">
+                    <img src="public/probjakha cover page.jpg" alt="Phobjikha Valley">
+                    <span class="destination-label">Wangdue</span>
+                </a>
+                
+                <a href="thimphu.html" class="destination-card">
+                    <img src="public/dochula cover page.jpg" alt="Dochula Pass">
+                    <span class="destination-label">Thimphu</span>
+                </a>
+            </div>
+        </section>
+
+        <!-- Right side: Weather widget and How it Works -->
+        <section class="right-sidebar">
+            <!-- Added dropdown functionality to weather widget -->
+            <div class="weather-widget-container">
+                <div class="weather-widget" id="weatherButton">
+                    <span class="location">Bhutan</span>
+                    <span class="temp">18°C</span>
+                    <svg viewBox="0 0 24 24" width="32" height="32" fill="#f5a623">
+                        <circle cx="12" cy="12" r="5"/>
+                        <path d="M12 1v2m0 18v2M1 12h2m18 0h2m-3.05-7.95l1.41 1.41M4.64 18.36l1.41 1.41m12.3 0l1.41-1.41M4.64 5.64l1.41-1.41"/>
+                    </svg>
+                    <svg viewBox="0 0 24 24" width="16" height="16" fill="#654321" class="dropdown-arrow">
+                        <path d="M7 10l5 5 5-5z"/>
+                    </svg>
+                </div>
+                <div class="weather-dropdown" id="weatherDropdown">
+                    <a href="paro_weather.html" class="weather-dropdown-item">Paro</a>
+                    <a href="thimphu_weather.html" class="weather-dropdown-item">Thimphu</a>
+                    <a href="punakha_weather.html" class="weather-dropdown-item">Punakha</a>
+                    <a href="wangdue_weather.html" class="weather-dropdown-item">Wangdue Phodrang</a>
+                </div>
+            </div>
+
+            <div class="how-it-works">
+                <h2>How it Works</h2>
+                <div class="steps">
+                    <!-- Added link to map.html on Choose Destination step -->
+                    <a href="map.html" class="step">
+                        <div class="icon-circle">
+                            <svg viewBox="0 0 24 24" width="48" height="48" fill="#f5a623">
+                                <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/>
+                            </svg>
+                        </div>
+                        <h3>Choose<br>Destination</h3>
+                    </a>
+                    
+                    <!-- Added link to booking page -->
+                    <a href="booking.html" class="step">
+                        <div class="icon-circle">
+                            <svg viewBox="0 0 24 24" width="48" height="48" fill="#f5a623">
+                                <path d="M19 4h-1V2h-2v2H8V2H6v2H5c-1.11 0-1.99.9-1.99 2L3 20c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 16H5V10h14v10zM9 14H7v-2h2v2zm4 0h-2v-2h2v2zm4 0h-2v-2h2v2zm-8 4H7v-2h2v2zm4 0h-2v-2h2v2zm4 0h-2v-2h2v2z"/>
+                            </svg>
+                        </div>
+                        <h3>Book<br>Package</h3>
+                    </a>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Live Chat Button -->
+    <button class="live-chat" id="liveChatBtn">
+        <svg viewBox="0 0 24 24" width="24" height="24" fill="white">
+            <path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm0 16H5V10h14v10zM9 14H7v-2h2v2zm4 0h-2v-2h2v2zm4 0h-2v-2h2v2zm-8 4H7v-2h2v2zm4 0h-2v-2h2v2zm4 0h-2v-2h2v2z"/>
+        </svg>
+        <span>Live Chat</span>
+    </button>
+
+    <!-- Added chatbot interface -->
+    <div class="chatbot-container" id="chatbotContainer">
+        <div class="chatbot-header">
+            <h3>GeoPath Assistant</h3>
+            <button class="chatbot-close" id="chatbotClose">&times;</button>
+        </div>
+        <div class="chatbot-messages" id="chatbotMessages">
+            <div class="bot-message">
+                <p>Hello! I'm your GeoPath travel assistant. How can I help you today?</p>
+                <div class="quick-options">
+                    <button class="quick-option" data-query="pricing">Pricing Info</button>
+                    <button class="quick-option" data-query="destinations">Destinations</button>
+                    <button class="quick-option" data-query="weather">Weather Info</button>
+                    <button class="quick-option" data-query="booking">Booking Process</button>
+                </div>
+            </div>
+        </div>
+        <div class="chatbot-input">
+            <input type="text" id="chatbotInput" placeholder="Type your message...">
+            <button id="chatbotSend">Send</button>
+        </div>
+    </div>
+
+    <!-- Added footer before closing body tag -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-section">
+                <div class="footer-logo">
+                    <img src="public/logo.jpg" alt="Geopath Logo">
+                    <h3>GEOPATH TRAVEL</h3>
+                </div>
+                <p class="footer-about">We want to help bring talented students and outstanding startups together</p>
+                <div class="footer-contact">
+                    <p><svg viewBox="0 0 24 24" width="16" height="16" fill="#f5a623"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg> geopath@travel.com</p>
+                    <p><svg viewBox="0 0 24 24" width="16" height="16" fill="#f5a623"><path d="M20.01 15.38c-1.23 0-2.42-.2-3.53-.56-.35-.12-.74-.03-1.01.24l-1.57 1.97c-2.83-1.35-5.48-3.9-6.89-6.83l1.95-1.66c.27-.28.35-.67.24-1.02-.37-1.11-.56-2.3-.56-3.53 0-.54-.45-.99-.99-.99H4.19C3.65 3 3 3.24 3 3.99 3 13.28 10.73 21 20.01 21c.71 0 .99-.63.99-1.18v-3.45c0-.54-.45-.99-.99-.99z"/></svg> +975 9999 999 999</p>
+                </div>
+            </div>
+            
+            <div class="footer-section">
+                <h4>Information</h4>
+                <ul class="footer-links">
+                    <li><a href="about_us.html">About Us</a></li>
+                    <li><a href="index.html">More Search</a></li>
+                    <li><a href="booking.html">Booking</a></li>
+                    <li><a href="index.html">Testimonials</a></li>
+                    <li><a href="index.html">Events</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-section">
+                <h4>Helpful Links</h4>
+                <ul class="footer-links">
+                    <li><a href="booking.html">Services</a></li>
+                    <li><a href="index.html">Supports</a></li>
+                    <li><a href="booking.html#terms">Terms & Condition</a></li>
+                    <li><a href="booking.html#privacy">Privacy Policy</a></li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <div class="social-links">
+                <a href="#" aria-label="Facebook"><svg viewBox="0 0 24 24" width="20" height="20" fill="white"><path d="M22 12c0-5.52-4.48-10-10-10S2 6.48 2 12c0 4.84 3.44 8.87 8 9.8V15H8v-3h2V9.5C10 7.57 11.57 6 13.5 6H16v3h-2c-.55 0-1 .45-1 1v2h3v3h-3v6.95c5.05-.5 9-4.76 9-9.95z"/></svg></a>
+                <a href="#" aria-label="WhatsApp"><svg viewBox="0 0 24 24" width="20" height="20" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg></a>
+                <a href="#" aria-label="Twitter"><svg viewBox="0 0 24 24" width="20" height="20" fill="white"><path d="M23 3a10.9 10.9 0 01-3.14 1.53 4.48 4.48 0 00-7.86 3v1A10.66 10.66 0 013 4s-4 9 5 13a11.64 11.64 0 01-7 2c9 5 20 0 20-11.5a4.5 4.5 0 00-.08-.83A7.72 7.72 0 0023 3z"/></svg></a>
+                <a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24" width="20" height="20" fill="white"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-2.618-4.919-6.98-.058-1.265-.07-1.644-.07-4.948 0-3.204.013-3.663.07-4.948.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79 4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg></a>
+            </div>
+            <p>&copy; 2025 GeoPath Travel. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        const registerTab = document.getElementById('registerTab');
+        const loginTab = document.getElementById('loginTab');
+        const registerForm = document.getElementById('registerForm');
+        const loginForm = document.getElementById('loginForm');
+
+        registerTab.addEventListener('click', function() {
+            registerTab.classList.add('active');
+            loginTab.classList.remove('active');
+            registerForm.style.display = 'flex';
+            loginForm.style.display = 'none';
+        });
+
+        loginTab.addEventListener('click', function() {
+            loginTab.classList.add('active');
+            registerTab.classList.remove('active');
+            loginForm.style.display = 'flex';
+            registerForm.style.display = 'none';
+        });
+        
+        const weatherButton = document.getElementById('weatherButton');
+        const weatherDropdown = document.getElementById('weatherDropdown');
+        
+        weatherButton.addEventListener('click', function(e) {
+            e.stopPropagation();
+            weatherDropdown.classList.toggle('show');
+        });
+        
+        // Close dropdown when clicking outside
+        document.addEventListener('click', function() {
+            weatherDropdown.classList.remove('show');
+        });
+
+        const liveChatBtn = document.getElementById('liveChatBtn');
+        const chatbotContainer = document.getElementById('chatbotContainer');
+        const chatbotClose = document.getElementById('chatbotClose');
+        const chatbotMessages = document.getElementById('chatbotMessages');
+        const chatbotInput = document.getElementById('chatbotInput');
+        const chatbotSend = document.getElementById('chatbotSend');
+
+        liveChatBtn.addEventListener('click', () => {
+            chatbotContainer.classList.add('active');
+        });
+
+        chatbotClose.addEventListener('click', () => {
+            chatbotContainer.classList.remove('active');
+        });
+
+        function addUserMessage(message) {
+            const msgDiv = document.createElement('div');
+            msgDiv.className = 'user-message';
+            msgDiv.innerHTML = `<p>${message}</p>`;
+            chatbotMessages.appendChild(msgDiv);
+            chatbotMessages.scrollTop = chatbotMessages.scrollHeight;
+        }
+
+        function addBotMessage(message) {
+            const msgDiv = document.createElement('div');
+            msgDiv.className = 'bot-message';
+            msgDiv.innerHTML = `<p>${message}</p>`;
+            chatbotMessages.appendChild(msgDiv);
+            chatbotMessages.scrollTop = chatbotMessages.scrollHeight;
+        }
+
+        function getBotResponse(query) {
+            const responses = {
+                pricing: "Our packages range from $800 for the Budget Explorer (5 days) to $2,200 for the Grand Bhutan Experience (10 days). All packages include accommodation, meals, licensed guides, and ground transportation. Visit our booking page for detailed itineraries!",
+                destinations: "We cover four amazing destinations: Paro (home to Tiger's Nest Monastery), Thimphu (the capital city), Punakha (with its stunning dzong), and Wangdue Phodrang (Black-Necked Crane Valley). Each location offers unique cultural and natural experiences!",
+                weather: "Bhutan has a temperate climate. Best time to visit is March-May and September-November with pleasant weather (15-25°C). Check our weather pages for real-time updates for each destination!",
+                booking: "Booking is easy! Just visit our Booking page, choose your preferred package, fill in your details, and we'll contact you to finalize your trip. We handle visas, permits, and all arrangements. No payment needed at booking - we'll discuss payment after confirmation!",
+                hello: "Hello! I'm here to help you plan your perfect Bhutan adventure. What would you like to know about?",
+                thanks: "You're welcome! Feel free to ask if you have any other questions about your Bhutan trip.",
+                help: "I can help you with: Package pricing, Destination information, Weather updates, Booking process, Travel tips, and general inquiries. What would you like to know?"
+            };
+
+            query = query.toLowerCase();
+            
+            if (query.includes('price') || query.includes('cost') || query.includes('package')) {
+                return responses.pricing;
+            } else if (query.includes('destination') || query.includes('place') || query.includes('where')) {
+                return responses.destinations;
+            } else if (query.includes('weather') || query.includes('climate') || query.includes('temperature')) {
+                return responses.weather;
+            } else if (query.includes('book') || query.includes('reserve') || query.includes('trip')) {
+                return responses.booking;
+            } else if (query.includes('hello') || query.includes('hi') || query.includes('hey')) {
+                return responses.hello;
+            } else if (query.includes('thank') || query.includes('thanks')) {
+                return responses.thanks;
+            } else if (query.includes('help')) {
+                return responses.help;
+            } else {
+                return "I'm here to help! You can ask me about our packages, destinations, weather, booking process, or any other travel questions. What would you like to know?";
+            }
+        }
+
+        chatbotSend.addEventListener('click', () => {
+            const message = chatbotInput.value.trim();
+            if (message) {
+                addUserMessage(message);
+                chatbotInput.value = '';
+                
+                setTimeout(() => {
+                    const response = getBotResponse(message);
+                    addBotMessage(response);
+                }, 500);
+            }
+        });
+
+        chatbotInput.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') {
+                chatbotSend.click();
+            }
+        });
+
+        document.addEventListener('click', (e) => {
+            if (e.target.classList.contains('quick-option')) {
+                const query = e.target.dataset.query;
+                addUserMessage(e.target.textContent);
+                setTimeout(() => {
+                    const response = getBotResponse(query);
+                    addBotMessage(response);
+                }, 500);
+            }
+        });
+    </script>
+    <!-- Added auth.js script -->
+    <script src="auth.js"></script>
+    <script src="chatbot.js"></script>
+</body>
+</html>
